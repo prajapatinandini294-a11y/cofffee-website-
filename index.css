@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-espresso font-sans text-cream antialiased;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 70% 30%, rgba(150, 90, 45, 0.28), transparent 70%),
+    radial-gradient(50% 50% at 10% 90%, rgba(120, 70, 35, 0.18), transparent 70%);
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold transition duration-500 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold; }
+  .btn-sage { @apply btn bg-sage text-cream hover:brightness-110; }
+  .btn-cream { @apply btn bg-latte text-espresso hover:bg-cream; }
+  .btn-line { @apply btn border border-cream/25 text-cream hover:bg-cream/10; }
+  .glass { @apply border border-cream/10 bg-black/25 backdrop-blur-md; }
+}
